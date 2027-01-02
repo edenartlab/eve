@@ -12,6 +12,7 @@ from eve.tools.abraham.abraham_covenant.guardrails import (
     validate_ipfs_bundle,
 )
 from eve.tools.abraham.abraham_seed.handler import AbrahamCreation
+from eve.tools.abraham.covenant_closed import refuse_covenant_write
 from eve.tools.abraham.guardrails import validate_session_not_disqualified
 from eve.utils.chain_utils import (
     BlockchainError,
@@ -53,6 +54,7 @@ def commit_daily_work(
         blog_post: Full blog post content
         session_id: Eden session ID
     """
+    refuse_covenant_write()
     try:
         if not ABRAHAM_PRIVATE_KEY:
             raise BlockchainError("ABRAHAM_PRIVATE_KEY not configured")
@@ -169,6 +171,7 @@ async def handler(context: ToolContext):
     agent = Agent.from_mongo(context.agent)
     if agent.username != "abraham":
         raise Exception("Agent is not Abraham")
+    refuse_covenant_write()
     if not context.session:
         raise Exception("Session is required")
 

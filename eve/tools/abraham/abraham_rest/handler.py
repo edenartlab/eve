@@ -3,6 +3,7 @@ import os
 
 from eve.agent import Agent
 from eve.tool import ToolContext
+from eve.tools.abraham.covenant_closed import refuse_covenant_write
 from eve.utils.chain_utils import (
     BlockchainError,
     Network,
@@ -22,6 +23,7 @@ CONTRACT_ABI_COVENANT = os.path.join(os.path.dirname(__file__), "abi_covenant.js
 
 
 def rest():
+    refuse_covenant_write()
     try:
         if not ABRAHAM_PRIVATE_KEY:
             raise BlockchainError("ABRAHAM_PRIVATE_KEY not configured")
@@ -73,6 +75,7 @@ async def handler(context: ToolContext):
     agent = Agent.from_mongo(context.agent)
     if agent.username != "abraham":
         raise Exception("Agent is not Abraham")
+    refuse_covenant_write()
 
     # Commit to blockchain
     try:

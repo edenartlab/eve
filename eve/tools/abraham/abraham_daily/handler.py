@@ -9,6 +9,7 @@ from eve.agent.session.models import Session
 from eve.tool import ToolContext
 from eve.tools.abraham.abraham_rest.handler import rest
 from eve.tools.abraham.abraham_seed.handler import AbrahamCreation
+from eve.tools.abraham.covenant_closed import refuse_covenant_write
 from eve.tools.abraham.guardrails import DISQUALIFIED_FIELD
 from eve.tools.session_post.handler import handler as session_post_handler
 from eve.user import User
@@ -287,6 +288,7 @@ async def handler(context: ToolContext):
     agent = Agent.from_mongo(context.agent)
     if agent.username != "abraham":
         raise Exception("Agent is not Abraham")
+    refuse_covenant_write()
 
     # # check if UTC hour is 2, 4, 6, etc
     # if datetime.now(timezone.utc).weekday() == 5:  # Saturday is 5 (Monday is 0)
